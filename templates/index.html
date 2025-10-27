@@ -1,0 +1,310 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="badge-icon">🚀</span>
+            <span>Powered by Advanced AI</span>
+        </div>
+        <h1 class="hero-title">
+            Transform PDFs into 
+            <span class="title-gradient">Actionable Insights</span>
+        </h1>
+        <p class="hero-subtitle">
+            Upload any PDF document and unlock the power of AI-driven analysis. Get comprehensive summaries, 
+            extract key insights, perform sentiment analysis, and generate beautiful visualizations—all in seconds.
+        </p>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">25MB</div>
+                <div class="stat-label">Max File Size</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10s</div>
+                <div class="stat-label">Analysis Time</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">7+</div>
+                <div class="stat-label">AI Features</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Upload Section -->
+<div class="upload-section">
+    <div class="upload-container">
+        <form id="upload-form" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+            <div class="file-upload-area" id="file-upload-area">
+                <div class="upload-icon">📁</div>
+                <div class="upload-text">
+                    <h3>Drop your PDF here or click to browse</h3>
+                    <p>Supports PDF files up to 25MB • Secure processing • Instant results</p>
+                </div>
+                <input type="file" id="file-input" name="file" accept=".pdf" hidden>
+                <div class="file-info" id="file-info" style="display: none;">
+                    <div class="file-preview">
+                        <span class="file-icon">📄</span>
+                        <div class="file-details">
+                            <span class="file-name" id="file-name"></span>
+                            <span class="file-size" id="file-size"></span>
+                        </div>
+                        <button type="button" class="file-remove" id="file-remove">✕</button>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" id="upload-btn" class="btn-primary btn-large" disabled>
+                <span class="btn-icon">🧠</span>
+                <span class="btn-text">Analyze with AI</span>
+                <span class="btn-loading" style="display: none;">
+                    <span class="loading-spinner"></span>
+                    Processing...
+                </span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Features Grid -->
+<div class="features-section">
+    <div class="features-header">
+        <h2>Powerful AI Features</h2>
+        <p>Comprehensive document analysis powered by state-of-the-art AI technology</p>
+    </div>
+    
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon gradient-bg-1">📊</div>
+            <h3>Multi-Style Summaries</h3>
+            <p>Get brief overviews, detailed analysis, and technical insights automatically extracted from your documents.</p>
+            <div class="feature-tags">
+                <span class="tag">Brief</span>
+                <span class="tag">Detailed</span>
+                <span class="tag">Technical</span>
+            </div>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon gradient-bg-2">�</div>
+            <h3>AI-Powered Insights</h3>
+            <p>Advanced sentiment analysis, named entity recognition, and intelligent keyword extraction.</p>
+            <div class="feature-tags">
+                <span class="tag">Sentiment</span>
+                <span class="tag">Entities</span>
+                <span class="tag">Keywords</span>
+            </div>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon gradient-bg-3">💬</div>
+            <h3>Interactive Q&A</h3>
+            <p>Ask natural language questions about your document and get accurate, contextual answers instantly.</p>
+            <div class="feature-tags">
+                <span class="tag">Natural Language</span>
+                <span class="tag">Contextual</span>
+            </div>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon gradient-bg-4">📈</div>
+            <h3>Data Visualizations</h3>
+            <p>Beautiful word clouds, frequency charts, and statistical visualizations to understand your data better.</p>
+            <div class="feature-tags">
+                <span class="tag">Word Clouds</span>
+                <span class="tag">Charts</span>
+            </div>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon gradient-bg-5">🔍</div>
+            <h3>Smart Search</h3>
+            <p>Advanced document search with relevance scoring and intelligent content highlighting.</p>
+            <div class="feature-tags">
+                <span class="tag">Semantic</span>
+                <span class="tag">Relevance</span>
+            </div>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon gradient-bg-6">⚖️</div>
+            <h3>Document Comparison</h3>
+            <p>Compare multiple documents to identify similarities, differences, and key themes across texts.</p>
+            <div class="feature-tags">
+                <span class="tag">Side-by-side</span>
+                <span class="tag">Analysis</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Technology Section -->
+<div class="technology-section">
+    <div class="tech-header">
+        <h2>Built with Cutting-Edge Technology</h2>
+        <p>Leveraging the latest in AI and web development for optimal performance</p>
+    </div>
+    
+    <div class="tech-grid">
+        <div class="tech-item">
+            <div class="tech-icon">🚀</div>
+            <h4>Groq AI</h4>
+            <p>Lightning-fast Llama 3.1 model for instant AI processing</p>
+        </div>
+        <div class="tech-item">
+            <div class="tech-icon">🐍</div>
+            <h4>Python & Flask</h4>
+            <p>Robust backend with modern Python web framework</p>
+        </div>
+        <div class="tech-item">
+            <div class="tech-icon">🎨</div>
+            <h4>Modern Frontend</h4>
+            <p>Responsive design with dark mode and smooth animations</p>
+        </div>
+        <div class="tech-item">
+            <div class="tech-icon">📊</div>
+            <h4>Data Science</h4>
+            <p>Advanced analytics with Matplotlib, Pandas, and NumPy</p>
+        </div>
+    </div>
+</div>
+            <div class="feature-icon">⚡</div>
+            <h3>Smart Caching</h3>
+            <p>Lightning-fast responses with intelligent caching for previously asked questions.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Key Topics</h3>
+            <p>Automatically identify and extract the most important themes and topics from your documents.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>Responsive Design</h3>
+            <p>Works seamlessly across all devices - desktop, tablet, and mobile.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Privacy First</h3>
+            <p>Your documents are processed securely and temporarily - no permanent storage.</p>
+        </div>
+    </div>
+
+    <div class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Upload</h3>
+                    <p>Drop your PDF document or click to browse and select a file</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Analyze</h3>
+                    <p>Our AI extracts text and generates comprehensive summaries</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Explore</h3>
+                    <p>Review insights and ask questions about your document</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if not groq_available %}
+<div class="status-warning">
+    <div class="warning-icon">⚠️</div>
+    <div class="warning-content">
+        <h3>AI Service Notice</h3>
+        <p>The AI analysis service is currently unavailable. Document upload and text extraction will work, but AI-powered summaries and Q&A may not be available.</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.getElementById('file-input');
+    const uploadArea = document.getElementById('file-upload-area');
+    const uploadBtn = document.getElementById('upload-btn');
+    const uploadForm = document.getElementById('upload-form');
+    const fileInfo = document.getElementById('file-info');
+    const fileName = document.getElementById('file-name');
+    const fileSize = document.getElementById('file-size');
+    const loadingOverlay = document.getElementById('loading-overlay');
+
+    // File upload area click handler
+    uploadArea.addEventListener('click', () => fileInput.click());
+
+    // Drag and drop handlers
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('drag-over');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('drag-over');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('drag-over');
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0 && files[0].type === 'application/pdf') {
+            fileInput.files = files;
+            updateFileInfo(files[0]);
+        }
+    });
+
+    // File input change handler
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            updateFileInfo(e.target.files[0]);
+        }
+    });
+
+    // Form submit handler
+    uploadForm.addEventListener('submit', (e) => {
+        if (!fileInput.files.length) {
+            e.preventDefault();
+            alert('Please select a PDF file to upload.');
+            return;
+        }
+
+        // Show loading overlay
+        loadingOverlay.style.display = 'flex';
+        uploadBtn.disabled = true;
+        uploadBtn.innerHTML = '<span class="loading-spinner-small"></span><span class="btn-text">Processing...</span>';
+    });
+
+    function updateFileInfo(file) {
+        fileName.textContent = file.name;
+        fileSize.textContent = formatFileSize(file.size);
+        fileInfo.style.display = 'block';
+        uploadBtn.disabled = false;
+        uploadArea.classList.add('file-selected');
+    }
+
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+    }
+});
+</script>
+{% endblock %}

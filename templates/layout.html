@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}InsightIQ - AI-Powered PDF Analyzer{% endblock %}</title>
+    <meta name="description" content="Advanced AI-powered PDF analysis with multi-style summaries and contextual Q&A">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="nav-brand-centered">
+                    <a href="{{ url_for('index') }}" class="logo">
+                        <span class="logo-icon">🧠</span>
+                        <span class="logo-text">InsightIQ</span>
+                    </a>
+                    <p class="tagline">AI-Powered PDF Analysis & Q&A</p>
+                </div>
+                
+                <div class="nav-menu" id="nav-menu">
+                    <div class="nav-links">
+                        <a href="{{ url_for('index') }}" class="nav-link">
+                            <span class="nav-icon">📄</span>
+                            <span>Analyze</span>
+                        </a>
+                        <button class="nav-link modal-trigger" data-modal="about-modal">
+                            <span class="nav-icon">ℹ️</span>
+                            <span>About</span>
+                        </button>
+                        <button class="nav-link modal-trigger" data-modal="features-modal">
+                            <span class="nav-icon">⭐</span>
+                            <span>Features</span>
+                        </button>
+                        <button class="nav-link modal-trigger" data-modal="contact-modal">
+                            <span class="nav-icon">📧</span>
+                            <span>Contact</span>
+                        </button>
+                        {% if session.document_name %}
+                        <div class="nav-document">
+                            <span class="nav-icon">📄</span>
+                            <span class="doc-name">{{ session.document_name[:20] }}{% if session.document_name|length > 20 %}...{% endif %}</span>
+                            <button id="clear-session" class="btn-clear" title="Clear document and start over">
+                                <span class="clear-icon">✕</span>
+                            </button>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="nav-controls">
+                        <button id="theme-toggle" class="theme-toggle" title="Toggle dark mode">
+                            <span class="theme-icon">🌙</span>
+                        </button>
+                        <button class="nav-toggle" id="nav-toggle">
+                            <span class="hamburger"></span>
+                            <span class="hamburger"></span>
+                            <span class="hamburger"></span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Flash messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash-message flash-{{ category }}">
+                                <span class="flash-icon">
+                                    {% if category == 'error' %}⚠️{% elif category == 'warning' %}⚠️{% elif category == 'success' %}✅{% else %}ℹ️{% endif %}
+                                </span>
+                                <span class="flash-text">{{ message }}</span>
+                                <button class="flash-close" onclick="this.parentElement.style.display='none'">×</button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>&copy; 2025 InsightIQ. Advanced AI-powered document analysis.</p>
+                    <p class="footer-subtext">Transforming documents into actionable insights</p>
+                </div>
+                <div class="footer-links">
+                    <button class="footer-link modal-trigger" data-modal="about-modal">About</button>
+                    <button class="footer-link modal-trigger" data-modal="privacy-modal">Privacy</button>
+                    <button class="footer-link modal-trigger" data-modal="terms-modal">Terms</button>
+                </div>
+                <div class="footer-social">
+                    <div class="social-links">
+                        <span class="footer-made">Made by Jericho Sonon</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay">
+        <!-- About Modal -->
+        <div id="about-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">About InsightIQ</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-intro">InsightIQ is an advanced AI-powered PDF analyzer that transforms documents into actionable insights. Built with cutting-edge technology and designed for professionals who need intelligent document analysis.</p>
+                    
+                    <div class="modal-section">
+                        <h3>Key Features:</h3>
+                        <ul class="feature-list">
+                            <li><strong>AI-Powered Analysis:</strong> Uses advanced AI to extract meaningful insights from PDFs</li>
+                            <li><strong>Multiple Summary Styles:</strong> Executive, Technical, Academic, and Creative summaries</li>
+                            <li><strong>Interactive Q&A:</strong> Ask questions about your document content</li>
+                            <li><strong>Smart Search:</strong> Intelligent content search with highlighting</li>
+                            <li><strong>Analytics Dashboard:</strong> Document insights and analysis metrics</li>
+                            <li><strong>Export Options:</strong> Download summaries in multiple formats</li>
+                        </ul>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>Technology Stack:</h3>
+                        <div class="tech-grid">
+                            <div class="tech-item"><span class="tech-label">Backend:</span> Flask (Python)</div>
+                            <div class="tech-item"><span class="tech-label">AI Engine:</span> Groq API with LLaMA models</div>
+                            <div class="tech-item"><span class="tech-label">Frontend:</span> Modern HTML5, CSS3, JavaScript</div>
+                            <div class="tech-item"><span class="tech-label">PDF Processing:</span> pdfplumber</div>
+                            <div class="tech-item"><span class="tech-label">Styling:</span> Custom CSS with dark mode</div>
+                            <div class="tech-item"><span class="tech-label">Caching:</span> Intelligent response caching</div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer-info">
+                        <p><strong>Created by Jericho Sonon</strong> - A demonstration of AI-powered document analysis applications.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Modal -->
+        <div id="features-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Features</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="features-grid">
+                        <div class="feature-card-modal">
+                            <div class="feature-icon-large">🧠</div>
+                            <h3>AI-Powered Analysis</h3>
+                            <p>Advanced AI creates intelligent document summaries and extracts key insights tailored to your needs and context.</p>
+                        </div>
+                        
+                        <div class="feature-card-modal">
+                            <div class="feature-icon-large">📊</div>
+                            <h3>Multiple Summary Styles</h3>
+                            <p>Choose from Executive, Technical, Academic, and Creative summary styles, each optimized for different audiences and purposes.</p>
+                        </div>
+                        
+                        <div class="feature-card-modal">
+                            <div class="feature-icon-large">❓</div>
+                            <h3>Interactive Q&A</h3>
+                            <p>Ask questions about your document content and get intelligent, contextual answers powered by advanced language models.</p>
+                        </div>
+                        
+                        <div class="feature-card-modal">
+                            <div class="feature-icon-large">🔍</div>
+                            <h3>Smart Search</h3>
+                            <p>Intelligent content search with highlighting and context-aware results to quickly find relevant information.</p>
+                        </div>
+                        
+                        <div class="feature-card-modal">
+                            <div class="feature-icon-large">📈</div>
+                            <h3>Analytics Dashboard</h3>
+                            <p>Comprehensive document metrics including readability scores, key topics, and content analysis insights.</p>
+                        </div>
+                        
+                        <div class="feature-card-modal">
+                            <div class="feature-icon-large">🌙</div>
+                            <h3>Modern Interface</h3>
+                            <p>Beautiful, responsive design with dark mode support and smooth animations for an optimal user experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Modal -->
+        <div id="contact-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Contact</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="contact-intro">
+                        <h3>Get in Touch</h3>
+                        <p>Have questions about InsightIQ? Want to collaborate or provide feedback? I'd love to hear from you!</p>
+                    </div>
+
+                    <div class="contact-info">
+                        <div class="contact-person">
+                            <h4>Jericho Sonon</h4>
+                            <p class="contact-role">Developer & AI Enthusiast</p>
+                        </div>
+
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <span class="contact-icon">📧</span>
+                                <div class="contact-details">
+                                    <strong>Email</strong>
+                                    <a href="mailto:jlsonon12@gmail.com">jlsonon12@gmail.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <span class="contact-icon">💼</span>
+                                <div class="contact-details">
+                                    <strong>LinkedIn</strong>
+                                    <a href="https://linkedin.com/in/jlsonon" target="_blank">linkedin.com/in/jlsonon</a>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <span class="contact-icon">💻</span>
+                                <div class="contact-details">
+                                    <strong>GitHub</strong>
+                                    <a href="https://github.com/jlsonon12" target="_blank">github.com/jlsonon12</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" id="contact-form">
+                        <h4>Send a Message</h4>
+                        <div class="form-group">
+                            <label for="contact-name">Name</label>
+                            <input type="text" id="contact-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email</label>
+                            <input type="email" id="contact-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" name="message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy Modal -->
+        <div id="privacy-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Privacy Policy</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="policy-content">
+                        <h3>Data Collection & Usage</h3>
+                        <p>InsightIQ processes your PDF documents locally and temporarily to provide analysis services. We are committed to protecting your privacy and data security.</p>
+                        
+                        <h4>What We Collect:</h4>
+                        <ul>
+                            <li>PDF documents you upload for analysis</li>
+                            <li>Questions you ask about your documents</li>
+                            <li>Usage analytics to improve our service</li>
+                        </ul>
+                        
+                        <h4>How We Use Your Data:</h4>
+                        <ul>
+                            <li>To provide AI-powered document analysis</li>
+                            <li>To generate summaries and answer questions</li>
+                            <li>To improve our AI models and services</li>
+                        </ul>
+                        
+                        <h4>Data Security:</h4>
+                        <ul>
+                            <li>Documents are processed securely and temporarily</li>
+                            <li>No permanent storage of sensitive content</li>
+                            <li>Encrypted data transmission</li>
+                        </ul>
+                        
+                        <p><strong>Last updated:</strong> October 27, 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Terms Modal -->
+        <div id="terms-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Terms of Service</h2>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="terms-content">
+                        <h3>Terms of Use</h3>
+                        <p>By using InsightIQ, you agree to these terms and conditions. Please read them carefully before using our service.</p>
+                        
+                        <h4>Acceptable Use:</h4>
+                        <ul>
+                            <li>Use the service only for legitimate document analysis</li>
+                            <li>Do not upload confidential or sensitive documents</li>
+                            <li>Respect intellectual property rights</li>
+                            <li>Do not attempt to reverse engineer our AI models</li>
+                        </ul>
+                        
+                        <h4>Service Availability:</h4>
+                        <ul>
+                            <li>Service provided "as is" without warranties</li>
+                            <li>We may update or modify features at any time</li>
+                            <li>Temporary downtime may occur for maintenance</li>
+                        </ul>
+                        
+                        <h4>Limitations:</h4>
+                        <ul>
+                            <li>File size limits may apply</li>
+                            <li>AI analysis accuracy may vary</li>
+                            <li>Service usage may be rate-limited</li>
+                        </ul>
+                        
+                        <p><strong>Effective date:</strong> October 27, 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Processing your document...</p>
+            <p class="loading-subtext">This may take a few moments</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

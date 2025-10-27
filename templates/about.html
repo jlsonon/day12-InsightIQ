@@ -1,0 +1,303 @@
+{% extends 'layout.html' %}
+
+{% block title %}About - InsightIQ{% endblock %}
+
+{% block content %}
+<div class="about-page">
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="hero-content">
+            <div class="hero-icon">🧠</div>
+            <h1 class="hero-title">About <span class="gradient-text">InsightIQ</span></h1>
+            <p class="hero-subtitle">Transforming documents into actionable insights with the power of AI</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">25MB</div>
+                    <div class="stat-label">Max File Size</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Summary Types</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Questions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="section-container">
+            <h2 class="section-title">Our Mission</h2>
+            <div class="mission-content">
+                <div class="mission-text">
+                    <p class="mission-statement">
+                        InsightIQ democratizes document analysis by making advanced AI accessible to everyone. 
+                        We believe that understanding complex documents shouldn't require specialized training or expensive tools.
+                    </p>
+                    <div class="mission-points">
+                        <div class="point">
+                            <div class="point-icon">🎯</div>
+                            <div class="point-content">
+                                <h3>Precision</h3>
+                                <p>Accurate summaries and contextual answers based on your document content</p>
+                            </div>
+                        </div>
+                        <div class="point">
+                            <div class="point-icon">⚡</div>
+                            <div class="point-content">
+                                <h3>Speed</h3>
+                                <p>Lightning-fast processing with intelligent caching for instant results</p>
+                            </div>
+                        </div>
+                        <div class="point">
+                            <div class="point-icon">🔒</div>
+                            <div class="point-content">
+                                <h3>Privacy</h3>
+                                <p>Your documents are processed securely and never permanently stored</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mission-visual">
+                    <div class="feature-showcase">
+                        <div class="showcase-item active">
+                            <div class="showcase-icon">📊</div>
+                            <div class="showcase-title">Multi-Style Analysis</div>
+                        </div>
+                        <div class="showcase-item">
+                            <div class="showcase-icon">💬</div>
+                            <div class="showcase-title">Interactive Q&A</div>
+                        </div>
+                        <div class="showcase-item">
+                            <div class="showcase-icon">🎯</div>
+                            <div class="showcase-title">Key Insights</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="technology-section">
+        <div class="section-container">
+            <h2 class="section-title">Powered by Advanced Technology</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">🤖</div>
+                    <h3>Groq LLM API</h3>
+                    <p>Ultra-fast language model inference with Llama 3.1 for accurate text understanding and generation</p>
+                    <div class="tech-badge">AI Engine</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">📄</div>
+                    <h3>PDFplumber</h3>
+                    <p>Advanced PDF text extraction with support for complex layouts and metadata preservation</p>
+                    <div class="tech-badge">PDF Processing</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🌐</div>
+                    <h3>Flask Framework</h3>
+                    <p>Lightweight and scalable web framework for reliable document processing and API endpoints</p>
+                    <div class="tech-badge">Backend</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🎨</div>
+                    <h3>Modern Frontend</h3>
+                    <p>Responsive design with interactive JavaScript for seamless user experience across all devices</p>
+                    <div class="tech-badge">UI/UX</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Deep Dive -->
+    <section class="features-deep">
+        <div class="section-container">
+            <h2 class="section-title">Feature Deep Dive</h2>
+            <div class="features-accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(1)">
+                        <span class="accordion-icon">📊</span>
+                        <span class="accordion-title">Multi-Style Summaries</span>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content" id="accordion-1">
+                        <div class="accordion-body">
+                            <p>Our AI generates three distinct types of summaries to match your needs:</p>
+                            <ul>
+                                <li><strong>Quick Summary:</strong> Essential insights in 3-4 sentences for rapid understanding</li>
+                                <li><strong>Detailed Analysis:</strong> Comprehensive breakdown with methodology and implications</li>
+                                <li><strong>Key Insights:</strong> Actionable recommendations and highlights for decision-making</li>
+                            </ul>
+                            <p>Each summary is tailored to provide maximum value while maintaining accuracy and relevance to the source material.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(2)">
+                        <span class="accordion-icon">💬</span>
+                        <span class="accordion-title">Intelligent Q&A System</span>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content" id="accordion-2">
+                        <div class="accordion-body">
+                            <p>Ask questions about your document and get contextual, accurate answers:</p>
+                            <ul>
+                                <li><strong>Contextual Understanding:</strong> Answers based strictly on document content</li>
+                                <li><strong>Citation Support:</strong> Responses include relevant quotes when available</li>
+                                <li><strong>Quick Questions:</strong> Pre-built queries for common analysis needs</li>
+                                <li><strong>Question History:</strong> Track and revisit previous conversations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(3)">
+                        <span class="accordion-icon">⚡</span>
+                        <span class="accordion-title">Smart Caching & Performance</span>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content" id="accordion-3">
+                        <div class="accordion-body">
+                            <p>Optimized for speed and efficiency:</p>
+                            <ul>
+                                <li><strong>Intelligent Caching:</strong> Repeated questions get instant responses</li>
+                                <li><strong>Smart Chunking:</strong> Large documents processed efficiently</li>
+                                <li><strong>Auto-Cleanup:</strong> Temporary files and cache managed automatically</li>
+                                <li><strong>Session Management:</strong> Secure handling of document data</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(4)">
+                        <span class="accordion-icon">🔒</span>
+                        <span class="accordion-title">Privacy & Security</span>
+                        <span class="accordion-toggle">+</span>
+                    </div>
+                    <div class="accordion-content" id="accordion-4">
+                        <div class="accordion-body">
+                            <p>Your privacy and data security are our top priorities:</p>
+                            <ul>
+                                <li><strong>Temporary Processing:</strong> Documents processed in memory and temporary storage</li>
+                                <li><strong>Auto-Deletion:</strong> Files automatically removed after 2 hours</li>
+                                <li><strong>No Permanent Storage:</strong> No long-term retention of your documents</li>
+                                <li><strong>Secure Sessions:</strong> Encrypted session management for user data</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="section-container">
+            <h2 class="section-title">Built with Excellence</h2>
+            <div class="team-content">
+                <div class="team-info">
+                    <h3>Advanced AI Integration</h3>
+                    <p>
+                        InsightIQ represents the cutting edge of document analysis technology, 
+                        combining state-of-the-art language models with intuitive user experience design.
+                    </p>
+                    <div class="tech-highlights">
+                        <div class="highlight">
+                            <span class="highlight-icon">🚀</span>
+                            <span>Ultra-fast Groq inference</span>
+                        </div>
+                        <div class="highlight">
+                            <span class="highlight-icon">🧠</span>
+                            <span>Advanced natural language processing</span>
+                        </div>
+                        <div class="highlight">
+                            <span class="highlight-icon">📱</span>
+                            <span>Responsive cross-platform design</span>
+                        </div>
+                        <div class="highlight">
+                            <span class="highlight-icon">🔧</span>
+                            <span>Robust error handling & recovery</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-visual">
+                    <div class="achievement-cards">
+                        <div class="achievement-card">
+                            <div class="achievement-number">99.9%</div>
+                            <div class="achievement-label">Uptime</div>
+                        </div>
+                        <div class="achievement-card">
+                            <div class="achievement-number">&lt;2s</div>
+                            <div class="achievement-label">Response Time</div>
+                        </div>
+                        <div class="achievement-card">
+                            <div class="achievement-number">24/7</div>
+                            <div class="achievement-label">Availability</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Transform Your Documents?</h2>
+            <p>Experience the power of AI-driven document analysis today</p>
+            <div class="cta-buttons">
+                <a href="{{ url_for('index') }}" class="btn-primary btn-large">
+                    <span class="btn-icon">🚀</span>
+                    <span class="btn-text">Start Analyzing</span>
+                </a>
+                <a href="/health" class="btn-secondary btn-large">
+                    <span class="btn-icon">📊</span>
+                    <span class="btn-text">System Status</span>
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+function toggleAccordion(id) {
+    const content = document.getElementById(`accordion-${id}`);
+    const toggle = content.previousElementSibling.querySelector('.accordion-toggle');
+    const isOpen = content.style.display === 'block';
+    
+    // Close all accordions
+    document.querySelectorAll('.accordion-content').forEach(item => {
+        item.style.display = 'none';
+    });
+    document.querySelectorAll('.accordion-toggle').forEach(item => {
+        item.textContent = '+';
+    });
+    
+    // Open clicked accordion if it wasn't already open
+    if (!isOpen) {
+        content.style.display = 'block';
+        toggle.textContent = '−';
+    }
+}
+
+// Feature showcase animation
+document.addEventListener('DOMContentLoaded', function() {
+    const showcaseItems = document.querySelectorAll('.showcase-item');
+    let currentIndex = 0;
+    
+    setInterval(() => {
+        showcaseItems[currentIndex].classList.remove('active');
+        currentIndex = (currentIndex + 1) % showcaseItems.length;
+        showcaseItems[currentIndex].classList.add('active');
+    }, 3000);
+});
+</script>
+{% endblock %}
